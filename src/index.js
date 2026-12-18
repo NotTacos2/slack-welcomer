@@ -21,9 +21,33 @@ app.command("/tellmeajokelarp", async ({ command, ack, say }) => {
     } else {
         await say("Aww no joke came back :( try again soon");
     }
-})
+});
 
-app.message(/^(hi|hello|hey|yo|wsg|hru)\b/i, async ({ message, say }) => {
+app.command("/tellmeadadjokelarp", async ({ command, ack, say }) => {
+    await ack();
+    const joke = await axios.get("https://icanhazdadjoke.com/", {
+        headers: {
+            Accept: "application/json",
+            "User-Agent": "Slack Welcomer Bot made for Hack Club's Advent" // dad joke please don't take down this
+        }
+    });
+    const realjoke = joke.data?.joke;
+    if (realjoke) {
+        console.log({realjoke});
+    }
+    if (joke.status === 200 && realjoke) {
+        await say(realjoke);
+    } else {
+        await say("Aww no dad joke came back :( try again soon");
+    }
+});
+
+app.message(/^(hi|hello|hey|yo|wsg|hru)\b/i, async ({ message, say, client }) => {
+    await client.reactions.add({
+        channel: message.channel,
+        timestamp: message.ts,
+        name: "wave"
+    });
     await say("How's it going champ?");
 });
 
