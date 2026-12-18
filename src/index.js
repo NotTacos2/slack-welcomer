@@ -48,7 +48,52 @@ app.message(/^(hi|hello|hey|yo|wsg|hru)\b/i, async ({ message, say, client }) =>
         timestamp: message.ts,
         name: "wave"
     });
-    await say("How's it going champ?");
+    await say({
+        blocks: [ // from block kit builder
+            {
+                type: "section",
+                text: {
+                    type: "mrkdwn",
+                    text: "How's it going champ?"
+                }
+            },
+            {
+                type: "actions",
+                elements: [
+                    {
+                        type: "button",
+                        text: {
+                            type: "plain_text",
+                            text: "Good",
+                            emoji: false
+                        },
+                        style: "primary",
+                        action_id: "goodbutton"
+                    },
+                    {
+                        type: "button",
+                        text: {
+                            type: "plain_text",
+                            text: "Bad",
+                            emoji: false
+                        },
+                        style: "danger",
+                        action_id: "badbutton"
+                    }
+                ]
+            }
+        ]
+    });
+});
+
+app.action("goodbutton", async ({ ack, say, body }) => {
+    await ack();
+    await say(`That's nice to hear! <@${body.user.id}>`);
+});
+
+app.action("badbutton", async ({ ack, say, body }) => {
+    await ack();
+    await say(`Aw sorry to hear that, hope you feel better tho! <@${body.user.id}>`);
 });
 
 (async () => {
