@@ -102,6 +102,11 @@ app.action("badbutton", async ({ ack, say, body }) => {
             await say(`Let's welcome <@${event.user}>!!`)
         }
     });
+    app.event("member_left_channel", async ({ event, say }) => {
+        if (event.channel === process.env.channelid) {
+            await say(`Aww, <@${event.user}> has left us :(`)
+        }
+    });
 
     await app.start();
     console.log("bot is running!");
